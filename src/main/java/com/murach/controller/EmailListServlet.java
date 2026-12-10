@@ -39,24 +39,13 @@ public class EmailListServlet extends HttpServlet {
             } else {
                 message = "";
                 User user = new User(email, firstName, lastName);
-                int rows = UserDB.insert(user);
-                if (rows > 0) {
-                    url = "/thanks.jsp";
-                    session.setAttribute("user", user);
-                } else {
-                    message = "Could not save user to database. Please try again.";
-                    url = "/index.jsp";
-                }
+                UserDB.insert(user);
+                url = "/thanks.jsp";
+                session.setAttribute("user", user);
             }
 
             session.setAttribute("message", message);
         }
         getServletContext().getRequestDispatcher(url).forward(req, resp);
-    }
-
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
-        getServletContext().getRequestDispatcher("/index.jsp").forward(req, resp);
     }
 }

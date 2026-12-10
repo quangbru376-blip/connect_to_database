@@ -12,9 +12,6 @@ public class UserDB {
     public static int insert(User user) {
         ConnectionPool pool = ConnectionPool.getInstance();
         Connection connection = pool.getConnection();
-        if (connection == null) {
-            return 0;
-        }
         PreparedStatement ps = null;
 
         String query
@@ -41,9 +38,6 @@ public class UserDB {
     public static int update(User user) {
         ConnectionPool pool = ConnectionPool.getInstance();
         Connection connection = pool.getConnection();
-        if (connection == null) {
-            return 0;
-        }
         PreparedStatement ps = null;
 
         String query = "UPDATE users SET "
@@ -71,9 +65,6 @@ public class UserDB {
     public static int delete(User user) {
         ConnectionPool pool = ConnectionPool.getInstance();
         Connection connection = pool.getConnection();
-        if (connection == null) {
-            return 0;
-        }
         PreparedStatement ps = null;
 
         String query = "DELETE FROM users "
@@ -97,9 +88,6 @@ public class UserDB {
     public static boolean isEmailExists(String email) {
         ConnectionPool pool = ConnectionPool.getInstance();
         Connection connection = pool.getConnection();
-        if (connection == null) {
-            return false;
-        }
         PreparedStatement ps = null;
         ResultSet rs = null;
 
@@ -126,9 +114,6 @@ public class UserDB {
     public static User selectUser(String email) {
         ConnectionPool pool = ConnectionPool.getInstance();
         Connection connection = pool.getConnection();
-        if (connection == null) {
-            return null;
-        }
         PreparedStatement ps = null;
         ResultSet rs = null;
 
