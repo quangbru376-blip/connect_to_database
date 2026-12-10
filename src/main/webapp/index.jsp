@@ -6,7 +6,6 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@taglib prefix="c" uri="jakarta.tags.core"%>
 
 <html>
 <head>
@@ -15,9 +14,6 @@
     <link rel="stylesheet" href="style.css" type="text/css">
 </head>
 <body>
-        <c:if  test="${sqlStatement == null}">
-            <c:set var="sqlStatement" value="Select * from users"/>
-        </c:if>
     <h1>Join our EmailList</h1>
     <p>To join our EmailList, enter your name and email address below</p>
     ${message}
