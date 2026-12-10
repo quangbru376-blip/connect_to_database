@@ -6,8 +6,8 @@
               maxTotal="100"
               maxIdle="30"
               maxWaitMillis="10000"
-              username="postgres"
-              password="1234"
+              username="neondb_owner"
+              password="npg_8bMRahIY7vmr"
               driverClassName="org.postgresql.Driver"
-              url="jdbc:postgresql://localhost:5432/murach"/>
+              url="jdbc:postgresql://ep-nameless-sound-bim6n2g3-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require"/>
 </Context>
